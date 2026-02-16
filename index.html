@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Profile Viewer · +256 style</title>
+    <!-- font-awesome (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0b2b1f 0%, #1f4b3a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(6px);
+            max-width: 560px;
+            width: 100%;
+            padding: 30px 24px 38px;
+            border-radius: 42px;
+            box-shadow: 0 30px 50px rgba(0, 30, 20, 0.5), 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.2s ease;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #075e54;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+            border-left: 8px solid #25D366;
+            padding-left: 18px;
+        }
+        h1 i {
+            color: #25D366;
+            font-size: 2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .sub {
+            color: #1b3a32;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-bottom: 28px;
+            padding-left: 26px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sub i {
+            font-size: 0.9rem;
+            color: #075e54;
+        }
+        .input-area {
+            background: #ffffffd9;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            border: 2px solid #d1f2e9;
+            transition: 0.15s;
+            margin-bottom: 24px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02), 0 4px 12px rgba(0, 60, 30, 0.1);
+        }
+        .input-area:focus-within {
+            border-color: #25D366;
+            box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.25);
+        }
+        .prefix {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b4f3c;
+            background: #e9f7f2;
+            padding: 14px 10px 14px 24px;
+            border-radius: 60px 0 0 60px;
+            letter-spacing: 0.5px;
+        }
+        .prefix i {
+            margin-right: 6px;
+            color: #128C7E;
+            font-size: 1rem;
+        }
+        #phoneInput {
+            flex: 1;
+            border: none;
+            padding: 16px 12px 16px 8px;
+            font-size: 1.25rem;
+            font-weight: 500;
+            background: transparent;
+            border-radius: 0 60px 60px 0;
+            outline: none;
+            color: #0b3126;
+            letter-spacing: 0.3px;
+        }
+        #phoneInput::placeholder {
+            color: #9bb9af;
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+        .button-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            background: #075e54;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 18px -6px #0b3f30;
+            transition: 0.15s;
+            flex: 2;
+            border: 1px solid #128C7E;
+        }
+        .btn-primary i {
+            font-size: 1.3rem;
+        }
+        .btn-primary:hover {
+            background: #0a8f7a;
+            transform: scale(1.02);
+            box-shadow: 0 16px 22px -8px #0b533f;
+        }
+        .btn-secondary {
+            background: #ffffffea;
+            border: 2px solid #25D366;
+            padding: 14px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #075e54;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.1s;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-secondary:hover {
+            background: #e0ffe7;
+            border-color: #0e8b66;
+        }
+        .result-box {
+            background: #e4f7f0;
+            border-radius: 40px;
+            padding: 28px 18px 18px;
+            text-align: center;
+            border: 2px solid #b6e6d5;
+            box-shadow: inset 0 2px 8px #b7dacd, 0 12px 22px -10px #0b4637;
+        }
+        .avatar-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            background: #d0f0e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid white;
+            box-shadow: 0 12px 22px -4px #0b4637;
+            transition: 0.2s;
+            overflow: hidden;
+        }
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #c2e5da;
+        }
+        .avatar-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #1b6b58;
+            font-size: 0.9rem;
+            background: #c2f0de;
+            width: 100%;
+            height: 100%;
+            gap: 4px;
+        }
+        .avatar-placeholder i {
+            font-size: 4.2rem;
+            opacity: 0.5;
+            color: #278a73;
+        }
+        .phone-display {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: #ffffffb3;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            color: #115e49;
+            margin-top: 6px;
+            border: 1px solid #a6dfcd;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            word-break: break-all;
+        }
+        .hint {
+            font-size: 0.95rem;
+            color: #2a5f4e;
+            margin-top: 18px;
+            background: #c6f0e1;
+            padding: 10px 16px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        .error-message {
+            color: #b13e3e;
+            background: #ffe1de;
+            border-radius: 60px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            border-left: 6px solid #c73838;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #d1ebe2;
+            text-align: center;
+        }
+        .footer-note a {
+            color: #edfff8;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>
+        <i class="fab fa-whatsapp"></i> Profile viewer
+    </h1>
+    <div class="sub">
+        <i class="fas fa-phone-alt"></i> Enter number like +256 · country code first
+    </div>
+
+    <!-- Phone input with + prefix hint -->
+    <div class="input-area">
+        <span class="prefix"><i class="fas fa-globe"></i> +</span>
+        <input type="tel" id="phoneInput" placeholder="256 XXX XXXXXX" value="256" autofocus>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="button-group">
+        <button class="btn-primary" id="fetchBtn"><i class="fas fa-search"></i> Get picture</button>
+        <button class="btn-secondary" id="sampleBtn"><i class="fas fa-flask"></i> Sample</button>
+    </div>
+
+    <!-- error / warning container -->
+    <div id="errorContainer" style="min-height: 20px;"></div>
+
+    <!-- result card with profile picture -->
+    <div class="result-box">
+        <div class="avatar-container" id="avatarContainer">
+            <img id="profileImg" class="avatar-img" src="" alt="profile" style="display: none;">
+            <div id="placeholderIcon" class="avatar-placeholder">
+                <i class="fab fa-whatsapp"></i>
+                <span>WA profile</span>
+            </div>
+        </div>
+
+        <div class="phone-display" id="displayNumber">+256</div>
+        <div class="hint">
+            <i class="fas fa-info-circle"></i> Image updates if number has public profile
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ⚡ uses <a href="#" id="waLink" target="_blank">WhatsApp API</a> · demo only, no real data
+    </div>
+</div>
+
+<script>
+    (function() {
+        const phoneInput = document.getElementById('phoneInput');
+        const fetchBtn = document.getElementById('fetchBtn');
+        const sampleBtn = document.getElementById('sampleBtn');
+        const profileImg = document.getElementById('profileImg');
+        const placeholderIcon = document.getElementById('placeholderIcon');
+        const displayNumberSpan = document.getElementById('displayNumber');
+        const errorContainer = document.getElementById('errorContainer');
+        const waLink = document.getElementById('waLink');
+
+        // Helper: clean error / info
+        function showError(text) {
+            if (!text) {
+                errorContainer.innerHTML = '';
+                return;
+            }
+            errorContainer.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i> ${text}</div>`;
+        }
+
+        // Hide placeholder, show image with given src
+        function setProfileImage(src, fullNumber) {
+            profileImg.src = src;
+            profileImg.style.display = 'block';
+            placeholderIcon.style.display = 'none';
+            if (fullNumber) {
+                displayNumberSpan.textContent = fullNumber.startsWith('+') ? fullNumber : '+' + fullNumber;
+            }
+            showError(''); // clear any previous error
+        }
+
+        // fallback to placeholder (when no image / error)
+        function setPlaceholder(fullNumber, errorMsg = null) {
+            profileImg.style.display = 'none';
+            profileImg.src = ''; // reset src
+            placeholderIcon.style.display = 'flex';
+            if (fullNumber) {
+                displayNumberSpan.textContent = fullNumber.startsWith('+') ? fullNumber : '+' + fullNumber;
+            }
+            if (errorMsg) {
+                showError(errorMsg);
+            } else {
+                showError(''); // clear if no message
+            }
+        }
+
+        // Format international number: ensure it starts with '+', but we store without +
+        function formatFullNumber(raw) {
+            // remove any non-digit except leading '+' maybe, but we want clean digits
+            let digits = raw.replace(/\D/g, '');
+            if (digits.length === 0) return '';
+            // if user explicitly typed '+', we ignore it — digits already extracted.
+            // we want to display with leading '+'
+            return '+' + digits;
+        }
+
+        // Core function: "fetch" profile picture simulation based on number
+        function fetchProfilePicture(inputNumber) {
+            // 1. Extract digits only
+            const digitsOnly = inputNumber.replace(/\D/g, '');
+            if (digitsOnly.length < 5) {  // very short number doesn't make sense
+                setPlaceholder('+' + (digitsOnly || '...'), '❌ Number too short (need at least 5 digits)');
+                return false;
+            }
+
+            const fullNumberWithPlus = '+' + digitsOnly;
+            // Generate fake avatar based on number hash (consistent but looks like a profile)
+            // we use a placeholder image service with a seed. For demo, we use "avatar.iran.liara.run" (public, no API key)
+            // It returns a unique SVG identicon based on any string.
+            const seed = digitsOnly;   // use digits as seed
+            // Using DiceBear or similar? we can do with avataaas. But simple reliable: "https://api.dicebear.io" also fine
+            // Many free avatar placeholders. Let's use "https://api.dicebear.com/9.x/identicon/svg?seed=" + seed
+            // However that returns SVG, which works fine. Also could use "avatar.iran.liara.run" with username.
+            // But we want a "profile picture" style. Let's combine with background and maybe png.
+            // Use ui-avatars based on number: professional look.
+            const avatarUrl = `https://ui-avatars.com/api/?name=${digitsOnly}&background=25D366&color=fff&length=4&size=256&font-size=0.4&bold=true&format=png`;
+            // ui-avatars returns PNG with initials (digits). Since digits are passed as name, shows last 4 digits? length=4 shows up to 4 chars.
+            // Alternative: use placeholder image that looks like a real profile. But we can also use randomuser.me API? but that requires cors.
+            // For simplicity we keep ui-avatars — it's fast and returns images.
+            // To make it more like WA profile, we add a circular mask via CSS.
+            setProfileImage(avatarUrl, fullNumberWithPlus);
+
+            // additional note: in a real scenario you'd use a backend to query WhatsApp. Here we simulate with a nice identicon.
+            // simulate success, but sometimes number may not exist => we can randomly show error? but for demo we always show.
+            // But we want to show error if number includes letters? Already cleaned.
+            // Also show a subtle hint that it's demo.
+            // Let's generate a random "success" message occasionally? No, better keep clean.
+            return true;
+        }
+
+        // Event handler for fetch button
+        function onFetch() {
+            const raw = phoneInput.value.trim();
+            if (raw === '') {
+                setPlaceholder('+...', '⚠️ Please enter a phone number');
+                return;
+            }
+
+            // auto-prepend + if missing? we store digits only, but display with +
+            const digits = raw.replace(/\D/g, '');
+            if (digits.length === 0) {
+                setPlaceholder('+', '⚠️ Invalid number, only digits allowed');
+                return;
+            }
+
+            // If user includes + we handle; but we want to keep the displayed as +...
+            const displayFull = '+' + digits;
+            // optional: Check if starts with country code like 256, but not enforced.
+            // just pass digits to fetchProfilePicture
+            fetchProfilePicture(digits);
+        }
+
+        // sample button: load a typical +256 number (Uganda)
+        function onSample() {
+            // typical ugandan number: 256 700 123456 (9 digits after 256)
+            const sampleDigits = '256700123456';  // +256 700 123456
+            phoneInput.value = sampleDigits; // show without plus, but plus in display
+            fetchProfilePicture(sampleDigits);
+        }
+
+        // When user types, we can optionally clear error
+        phoneInput.addEventListener('input', function() {
+            showError('');  // clear error as user types
+            // show the current number in display as they type (preview)
+            const raw = phoneInput.value.trim();
+            const digits = raw.replace(/\D/g, '');
+            if (digits.length > 0) {
+                displayNumberSpan.textContent = '+' + digits;
+            } else {
+                displayNumberSpan.textContent = '+';
+            }
+        });
+
+        // initial placeholder: set to +256 with default sample avatar
+        window.addEventListener('load', function() {
+            // set default input as 256
+            phoneInput.value = '256';
+            // trigger sample-like but with simple digits '256'? Too short, we better call sample
+            onSample();  // sets nice +256700123456 and profile pic
+        });
+
+        // button listeners
+        fetchBtn.addEventListener('click', onFetch);
+        sampleBtn.addEventListener('click', onSample);
+
+        // pressing enter in input triggers fetch
+        phoneInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                onFetch();
+            }
+        });
+
+        // update wa demo link (just for style)
+        waLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open('https://www.whatsapp.com/', '_blank');
+        });
+
+        // extra: if user clicks on avatar container, it re-fetches (optional)
+        // but we keep it simple
+        // set initial link href
+        waLink.href = 'https://www.whatsapp.com/';
+
+        // prefill display on any change
+        // also handle blur to format nicely
+        phoneInput.addEventListener('blur', function() {
+            let raw = phoneInput.value.trim();
+            let digits = raw.replace(/\D/g, '');
+            if (digits.length > 0) {
+                // we can keep input as digits only (no plus)
+                phoneInput.value = digits;
+                displayNumberSpan.textContent = '+' + digits;
+            } else {
+                displayNumberSpan.textContent = '+';
+            }
+        });
+    })();
+</script>
+<!-- small note: this page does not actually connect to WhatsApp; it's a frontend simulation using ui-avatars for demo -->
+</body>
+</html>
